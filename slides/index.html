@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Jam Briefing slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #160F2B;
+  --night: #140E3D;
+  --blue: #2D7BFF;
+  --blue2: #5CA8FF;
+  --purple: #8A5CFF;
+  --purple2: #B58CFF;
+  --cream: #F3F0FF;
+  --soft: #D9D2FF;
+  --gold: #FFD24A;
+  --mint: #5CF2B0;
+  --pink: #FF7AB8;
+}
+section p, section h2, section h3, section ul { margin: 0; }
+section {
+  color: var(--cream);
+  font-family: 'Nunito', Arial, sans-serif;
+  font-weight: 800;
+  padding: 100px 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  box-sizing: border-box;
+}
+/* backgrounds: soft glows only, no lines or stripes */
+section.bgA { background: radial-gradient(1100px 800px at 88% 10%, #8A5CFF 0%, rgba(138,92,255,0) 70%), radial-gradient(1200px 900px at 8% 95%, #2D7BFF 0%, rgba(45,123,255,0) 70%), #1B1468; }
+section.bgB { background: radial-gradient(1000px 760px at 10% 6%, #5B3FD8 0%, rgba(91,63,216,0) 70%), radial-gradient(1100px 800px at 92% 96%, #2362D8 0%, rgba(35,98,216,0) 70%), #140E3D; }
+section.bgC { background: radial-gradient(1000px 800px at 85% 90%, #7B4DFF 0%, rgba(123,77,255,0) 70%), linear-gradient(135deg, #2D7BFF 0%, #3F5BFF 100%); }
+section.bgP { background: radial-gradient(1000px 800px at 12% 90%, #2D7BFF 0%, rgba(45,123,255,0) 70%), linear-gradient(135deg, #7B4DFF 0%, #5B3FD8 100%); }
+section.center { justify-content: center; }
+
+.decor { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.pin { position: absolute; }
+
+.tag { font-family: 'Fredoka', Arial, sans-serif; font-weight: 600; font-size: 32px; letter-spacing: 6px; text-transform: uppercase; color: var(--gold); }
+.mega { font-family: 'Fredoka', Arial, sans-serif; font-weight: 700; font-size: 240px; line-height: 0.9; color: var(--cream); text-shadow: 0 10px 0 var(--ink); }
+h2 { font-family: 'Fredoka', Arial, sans-serif; font-weight: 700; font-size: 112px; line-height: 0.98; color: var(--cream); text-shadow: 0 8px 0 var(--ink); }
+h3 { font-family: 'Fredoka', Arial, sans-serif; font-weight: 700; font-size: 48px; line-height: 1.05; color: var(--cream); text-shadow: 0 4px 0 var(--ink); }
+.big { font-size: 48px; line-height: 1.2; color: var(--cream); }
+.big2 { font-family: 'Fredoka', Arial, sans-serif; font-weight: 600; font-size: 52px; line-height: 1.1; color: var(--cream); }
+.sub { font-size: 34px; line-height: 1.25; color: var(--soft); }
+.gold { color: var(--gold); }
+.mint { color: var(--mint); }
+.row { display: flex; gap: 32px; }
+.col { display: flex; flex-direction: column; }
+.grow { flex: 1; }
+
+/* candy chips (slab with lip) */
+.chip { font-family: 'Fredoka', Arial, sans-serif; font-weight: 700; font-size: 40px; padding: 14px 40px; border-radius: 999px; border: 6px solid var(--ink); box-shadow: 0 8px 0 var(--ink); background: linear-gradient(#B9A4FF, #8A5CFF); color: var(--ink); align-self: flex-start; white-space: nowrap; }
+.chip.blue { background: linear-gradient(#8EC5FF, #3D93F0); }
+.chip.gold { background: linear-gradient(#FFE27A, #FFB224); }
+.chip.mint { background: linear-gradient(#9CF9CB, #25C773); }
+.chip.big2 { font-size: 56px; }
+
+/* panels (dusk slab with ink outline and lip) */
+.panel { display: flex; flex-direction: column; gap: 16px; padding: 36px; border-radius: 40px; border: 6px solid var(--ink); box-shadow: 0 12px 0 var(--ink); background: linear-gradient(#3A2F9E, #2A2078); }
+.panel.pb { background: linear-gradient(#3F7FEA, #2B58C8); }
+.panel.pp { background: linear-gradient(#8F63F5, #6A3FDB); }
+.panel.pg { background: linear-gradient(#FFE27A, #FFB224); }
+.panel.pg h3, .panel.pg .st, .panel.pg .tag2, .panel.pg .ex, .panel.pg .big2, .panel.pg .qt { color: var(--ink); text-shadow: none; }
+.panel h3 { font-size: 56px; }
+
+.logos { display: flex; align-items: center; gap: 28px; }
+.logos .x { font-family: 'Fredoka', Arial, sans-serif; font-size: 64px; color: var(--cream); }
+.logos .xca { background: var(--cream); border: 6px solid var(--ink); box-shadow: 0 8px 0 var(--ink); border-radius: 40px; padding: 18px 32px; display: flex; align-items: center; }
+
+.photo { width: 560px; height: 250px; object-fit: cover; border-radius: 32px; border: 6px solid var(--ink); box-shadow: 0 10px 0 var(--ink); }
+.shot { width: 880px; height: 495px; object-fit: cover; border-radius: 36px; border: 6px solid var(--ink); box-shadow: 0 12px 0 var(--ink); }
+.shot.sm { width: 640px; height: 360px; }
+
+/* journey path (map, timeline) */
+.path { display: flex; align-items: center; gap: 20px; }
+.node, .stop { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 30px 20px; border-radius: 40px; border: 6px solid var(--ink); box-shadow: 0 12px 0 var(--ink); background: linear-gradient(#3A2F9E, #2A2078); text-align: center; position: relative; }
+.node h3, .stop h3 { font-size: 46px; }
+.mins { font-size: 34px; color: var(--soft); }
+.num { font-family: 'Fredoka', Arial, sans-serif; font-weight: 700; font-size: 52px; width: 84px; height: 84px; border-radius: 50%; border: 6px solid var(--ink); box-shadow: 0 6px 0 var(--ink); background: linear-gradient(#B9A4FF, #8A5CFF); color: var(--ink); display: flex; align-items: center; justify-content: center; flex: none; }
+.num.b { background: linear-gradient(#8EC5FF, #3D93F0); }
+.num.p { background: linear-gradient(#B9A4FF, #8A5CFF); }
+.num.g { background: linear-gradient(#FFE27A, #FFB224); }
+.arrow { width: 52px; height: 36px; background: #FFD24A; flex: none; }
+
+/* equation (twist) */
+.eq { display: flex; }
+.op { font-family: 'Fredoka', Arial, sans-serif; font-weight: 700; font-size: 72px; line-height: 0.8; color: var(--gold); }
+
+/* loop diagram */
+.loopbox { display: flex; flex-direction: column; gap: 14px; align-items: center; background: linear-gradient(#3A2F9E, #2A2078); border: 6px solid var(--ink); border-radius: 40px; box-shadow: 0 12px 0 var(--ink); padding: 36px 40px; }
+.lrow { display: flex; align-items: center; gap: 24px; }
+.lnode { width: 250px; height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 32px; border: 6px solid var(--ink); background: linear-gradient(#3F7FEA, #2B58C8); box-shadow: 0 8px 0 var(--ink); }
+.lnode.g { background: linear-gradient(#FFE27A, #FFB224); }
+.lnode.g p { color: var(--ink); }
+.lnode p { font-family: 'Fredoka', Arial, sans-serif; font-weight: 700; font-size: 40px; color: var(--cream); }
+.lback { display: flex; align-items: center; gap: 16px; align-self: flex-end; }
+.lback p { font-family: 'Fredoka', Arial, sans-serif; font-weight: 700; font-size: 36px; color: var(--gold); }
+
+/* tiers (rule 3) */
+.tier { display: flex; align-items: center; gap: 32px; padding: 20px 48px; border-radius: 40px; border: 6px solid var(--ink); box-shadow: 0 10px 0 var(--ink); }
+.tier .tl { font-family: 'Fredoka', Arial, sans-serif; font-weight: 700; font-size: 44px; min-width: 330px; }
+.tier .tt { font-family: 'Fredoka', Arial, sans-serif; font-weight: 600; font-size: 54px; flex: 1; }
+.tier.tg { background: linear-gradient(#FFE27A, #FFB224); color: var(--ink); }
+.tier.tb { background: linear-gradient(#3F7FEA, #2B58C8); }
+.tier.tp { background: linear-gradient(#8F63F5, #6A3FDB); }
+
+/* quiz and done grids */
+.qgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.quizc { gap: 24px; align-items: flex-start; justify-content: space-between; min-height: 270px; }
+.qt { font-family: 'Fredoka', Arial, sans-serif; font-weight: 600; font-size: 50px; line-height: 1.1; color: var(--cream); }
+.ans { font-family: 'Fredoka', Arial, sans-serif; font-weight: 700; font-size: 38px; padding: 10px 34px; border-radius: 999px; border: 6px solid var(--ink); box-shadow: 0 6px 0 var(--ink); color: var(--ink); }
+.ans.no { background: linear-gradient(#FF9DC8, #EE3D80); }
+.ans.yes { background: linear-gradient(#9CF9CB, #25C773); }
+.donec { flex-direction: row; align-items: center; gap: 24px; padding: 30px 36px; }
+.st { font-family: 'Fredoka', Arial, sans-serif; font-weight: 600; font-size: 46px; line-height: 1.1; color: var(--cream); }
+
+/* canvas */
+.cvg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.cvc { flex-direction: column; gap: 12px; padding: 28px 30px; }
+.tag2 { font-family: 'Fredoka', Arial, sans-serif; font-weight: 700; font-size: 36px; color: var(--gold); }
+.ex { font-size: 32px; line-height: 1.2; color: var(--cream); }
+
+/* setup steps */
+.stepc { flex-direction: row; align-items: center; gap: 28px; padding: 24px 36px; }
+.stepc .sub { font-size: 30px; }
+.okc { font-family: 'Fredoka', Arial, sans-serif; font-weight: 700; font-size: 30px; color: var(--mint); white-space: nowrap; }
+
+/* pitch blanks */
+.blanks { display: grid; grid-template-columns: 220px 1fr; gap: 24px 28px; align-items: center; }
+.blanks .w { font-family: 'Fredoka', Arial, sans-serif; font-weight: 700; font-size: 80px; color: var(--cream); text-shadow: 0 6px 0 var(--ink); text-align: right; }
+.blanks .blank { font-family: 'Fredoka', Arial, sans-serif; font-weight: 700; font-size: 72px; padding: 6px 48px; border-radius: 28px; background: var(--cream); color: var(--ink); border: 6px solid var(--ink); box-shadow: 0 8px 0 var(--ink); align-self: flex-start; }
+
+/* level slides */
+.lvlrow { display: flex; align-items: center; gap: 64px; }
+.bignum { font-family: 'Fredoka', Arial, sans-serif; font-weight: 700; font-size: 360px; line-height: 0.9; color: var(--gold); text-shadow: 0 14px 0 var(--ink); }
+
+/* motion: plays on arrival; the plain rule is the finished look */
+.rise { animation: rise 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 130ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+.pop { animation: pop 520ms cubic-bezier(0.2, 1.2, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 130ms); }
+@keyframes pop { from { opacity: 0; transform: scale(0.8); } }
+.slam { animation: slam 450ms cubic-bezier(0.2, 0.9, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 130ms); }
+@keyframes slam { from { opacity: 0; transform: scale(1.2); } }
+.fade { animation: fadein 700ms ease-out both; animation-delay: calc(var(--i, 0) * 130ms); }
+@keyframes fadein { from { opacity: 0; } }
+
+.fragment { opacity: 0; transform: translateY(16px); transition: opacity 300ms ease-out, transform 300ms ease-out; }
+.fragment.visible { opacity: 1; transform: none; }
+
+/* fill the slide: main blocks stretch to the available height */
+section { padding: 90px 128px; gap: 40px; }
+.path, .qgrid, .cvg, .stack { flex: 1; }
+section > .row:not(.chips) { flex: 1; }
+.node, .stop { justify-content: center; gap: 22px; }
+.node h3, .stop h3 { font-size: 56px; }
+.mins { font-size: 42px; }
+.num { width: 104px; height: 104px; font-size: 64px; }
+.arrow { width: 64px; height: 44px; }
+.chip.big2 { font-size: 64px; }
+.panel h3 { font-size: 72px; }
+.panel .sub { font-size: 42px; }
+.panel { justify-content: center; }
+.eq .chip { font-size: 56px; padding: 18px 48px; }
+.op { font-size: 96px; }
+.shot { width: 960px; height: 540px; }
+.shot.sm { width: 760px; height: 428px; }
+.lnode { width: 300px; height: 260px; }
+.lnode p { font-size: 50px; }
+.lback p { font-size: 44px; }
+.loopbox { gap: 30px; padding: 44px 52px; }
+.tier .tl { font-size: 56px; min-width: 420px; }
+.tier .tt { font-size: 66px; }
+.stack .tier { flex: 1; }
+.qgrid { grid-auto-rows: 1fr; }
+.qt { font-size: 62px; }
+.ans { font-size: 48px; }
+.st { font-size: 58px; }
+.cvg { grid-auto-rows: 1fr; }
+.tag2 { font-size: 46px; }
+.ex { font-size: 40px; }
+.stepc { flex: 1; }
+.stepc .sub { font-size: 38px; }
+.okc { font-size: 38px; }
+.chip { font-size: 46px; }
+.photo { height: 280px; }
+.big { font-size: 58px; }
+.big2 { font-size: 60px; }
+.blanks { flex: 1; align-content: center; grid-template-columns: 280px 1fr; }
+.blanks .w { font-size: 100px; }
+.blanks .blank { font-size: 92px; }
+
+section { padding: 80px 128px; gap: 30px; }
+h2 { font-size: 100px; }
+.num { width: 90px; height: 90px; font-size: 56px; }
+.node, .stop { gap: 14px; padding: 24px 20px; }
+.lnode { width: 280px; height: 210px; }
+.loopbox { gap: 22px; padding: 34px 44px; }
+.tier { padding: 12px 48px; }
+.photo { height: 262px; }
+.quizc { min-height: 0; }
+.node, .stop { flex: 1 1 0; min-width: 0; }
+.stop .chip { font-size: 32px; padding: 8px 22px; }
+.stop h3 { font-size: 50px; }
+.stepc { padding: 14px 36px; }
+.stepc .st { font-size: 54px; }
+
+/* viewer */
+html,body{margin:0;height:100%;background:#140E3D;overflow:hidden}
+#fit{position:absolute;inset:0;display:grid;place-items:center}
+#deck{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none}
+#deck>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+#deck>section[hidden]{display:none}
+.arrow{background:#FFD24A;clip-path:polygon(0 32%,58% 32%,58% 0,100% 50%,58% 100%,58% 68%,0 68%)}
+.arrow.left{transform:scaleX(-1)}
+.fragment.visible{opacity:1;transform:none}
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px;pointer-events:none}
+#ui button{pointer-events:auto;font:600 16px Fredoka,Arial,sans-serif;color:#160F2B;background:linear-gradient(#FFE27A,#FFB224);border:3px solid #160F2B;border-radius:99px;min-width:48px;min-height:44px;padding:4px 14px;cursor:pointer;box-shadow:0 3px 0 #160F2B}
+#ui button:disabled{opacity:.4;cursor:default}
+#n{pointer-events:auto;font:700 14px Nunito,Arial,sans-serif;color:#fff;background:rgba(22,15,43,.75);padding:6px 12px;border-radius:99px}
+@media (prefers-reduced-motion: reduce){.rise,.pop,.slam,.fade{animation:none!important}}
+</style></head><body>
+<div id="fit"><div id="deck">
+<section id="cover" class="bgA center" data-transition="fade">
+<svg class="decor" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1700" cy="140" r="190" fill="#B58CFF" opacity="0.22"/><circle cx="140" cy="960" r="150" fill="#5CA8FF" opacity="0.25"/><path d="M1810 970h60M1840 940v60" stroke="#FFD24A" stroke-width="12" stroke-linecap="round" opacity="0.8"/><path transform="translate(1824 534) scale(0.43333333333333335)" d="M60 8l15 32 35 4-26 24 7 35-31-18-31 18 7-35L10 44l35-4z" fill="#FFD24A" opacity="0.8"/><path d="M982 44h36M1000 26v36" stroke="#F3F0FF" stroke-width="12" stroke-linecap="round" opacity="0.5"/></svg>
+
+<div class="logos rise" style="--i:0"><img src="img/dblox-logo.png" width="170" height="157" alt="D'Blox logo"><p class="x">×</p><div class="xca"><img src="img/xca-logo.png" width="340" height="107" alt="Xsolla Curine Academy logo"></div></div>
+<p class="mega slam" style="--i:1">GAME JAM<br><span class="gold">BRIEFING</span></p>
+<div class="row chips" style="gap:24px"><p class="chip blue pop" style="--i:3">Sat 12 &amp; Sun 13 Dec</p><p class="chip gold pop" style="--i:4">Self-paced: go at your own speed</p></div>
+<div class="pin" style="left:1330px;top:300px"><svg class="pop" style="--i:2" aria-label="controller icon" width="440" height="440" viewBox="0 0 120 120"><path d="M30 30h60c18 0 26 22 24 48-1 14-12 20-22 12L80 78H40L28 90c-10 8-21 2-22-12C4 52 12 30 30 30z" fill="#8A5CFF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 46v22M27 57h22" fill="none" stroke="#F3F0FF" stroke-width="8" stroke-linecap="round"/><circle cx="82" cy="50" r="6" fill="#FFD24A" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="96" cy="62" r="6" fill="#5CF2B0" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+<div class="pin" style="left:1230px;top:210px"><svg class="pop" style="--i:5" aria-label="star icon" width="96" height="96" viewBox="0 0 120 120"><path d="M60 8l15 32 35 4-26 24 7 35-31-18-31 18 7-35L10 44l35-4z" fill="#FFD24A" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+<div class="pin" style="left:1700px;top:700px"><svg class="pop" style="--i:6" aria-label="rocket icon" width="160" height="160" viewBox="0 0 120 120"><path d="M60 8c22 14 30 38 24 66H36C30 46 38 22 60 8z" fill="#F3F0FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="44" r="11" fill="#5CA8FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 60L16 80l6 18 18-8zM84 60l20 20-6 18-18-8z" fill="#8A5CFF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 80h24l-12 28z" fill="#FFD24A" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+</section>
+
+<section id="start" class="bgB" data-transition="fade">
+<svg class="decor" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="200" cy="120" r="170" fill="#5CA8FF" opacity="0.22"/><circle cx="1760" cy="980" r="210" fill="#8A5CFF" opacity="0.3"/><path transform="translate(1590 120) scale(0.5)" d="M60 8l15 32 35 4-26 24 7 35-31-18-31 18 7-35L10 44l35-4z" fill="#FFD24A" opacity="0.85"/><path d="M34 560h44M56 538v44" stroke="#F3F0FF" stroke-width="12" stroke-linecap="round" opacity="0.5"/><path d="M1828 470h44M1850 448v44" stroke="#5CF2B0" stroke-width="12" stroke-linecap="round" opacity="0.7"/></svg>
+
+<div class="row" style="align-items:center;flex:1;gap:72px">
+<div class="col grow" style="gap:8px">
+<p class="tag pop" style="--i:0">Last jam</p>
+<p class="mega slam" style="--i:1;font-size:168px">12 GAMES</p>
+<p class="mega slam gold" style="--i:3;font-size:168px">2 DAYS</p>
+<p class="mega slam mint" style="--i:5;font-size:168px">YOUR TURN</p>
+</div>
+<div class="col" style="gap:28px">
+<img class="photo rise" style="--i:2" src="img/mentor-laugh.jpg" alt="A mentor laughing with two participants at their desk">
+<img class="photo gd rise" style="--i:4" src="img/shot-circuit.jpg" alt="A laptop showing Shot Circuit, a neon game built at the jam">
+<img class="photo mt rise" style="--i:6" src="img/mentor-coach.jpg" alt="A mentor coaching a participant in front of a planning screen">
+</div>
+</div>
+</section>
+
+<section id="lv1" class="bgP center" data-transition="fade">
+<svg class="decor" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1800" cy="200" r="150" fill="#FFFFFF" opacity="0.12"/><circle cx="100" cy="900" r="190" fill="#160F2B" opacity="0.12"/><path transform="translate(1822 872) scale(0.4666666666666667)" d="M60 8l15 32 35 4-26 24 7 35-31-18-31 18 7-35L10 44l35-4z" fill="#FFD24A" opacity="0.9"/><path d="M978 44h44M1000 22v44" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.6"/></svg>
+
+<div class="lvlrow">
+<div class="bignum slam" style="--i:1">1</div>
+<div class="col" style="gap:16px">
+<p class="tag pop" style="--i:0">Level 1</p>
+<p class="mega slam" style="--i:2;font-size:210px">GAME<br>DESIGN</p>
+<p class="big rise" style="--i:4">3 rules. 3 real games.</p>
+</div>
+<div style="flex:none"><svg class="pop" style="--i:3" aria-label="bulb icon" width="330" height="330" viewBox="0 0 120 120"><circle cx="60" cy="50" r="32" fill="#FFD24A" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M46 80h28v14a8 8 0 0 1-8 8H54a8 8 0 0 1-8-8z" fill="#B9B4FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 44q4-10 14-8" fill="none" stroke="#FFF6C9" stroke-width="7" stroke-linecap="round"/></svg></div>
+</div>
+</section>
+
+<section id="twist" class="bgB" data-transition="fade">
+<svg class="decor" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="200" cy="120" r="170" fill="#5CA8FF" opacity="0.22"/><circle cx="1760" cy="980" r="210" fill="#8A5CFF" opacity="0.3"/><path transform="translate(1590 120) scale(0.5)" d="M60 8l15 32 35 4-26 24 7 35-31-18-31 18 7-35L10 44l35-4z" fill="#FFD24A" opacity="0.85"/><path d="M34 560h44M56 538v44" stroke="#F3F0FF" stroke-width="12" stroke-linecap="round" opacity="0.5"/><path d="M1828 470h44M1850 448v44" stroke="#5CF2B0" stroke-width="12" stroke-linecap="round" opacity="0.7"/></svg>
+
+<p class="tag pop" style="--i:0">Rule 1</p>
+<h2 class="rise" style="--i:1">Twist something you know</h2>
+<div class="row" style="align-items:center;gap:56px">
+<img class="shot rise" style="--i:2" src="img/warung-kalut.png" alt="Warung Kalut gameplay: a top-down Malaysian warung kitchen with dishes and ingredients">
+<div class="col grow" style="gap:20px">
+<div class="eq pop" style="--i:3"><p class="chip blue">Overcooked</p></div>
+<p class="op pop" style="--i:4">+</p>
+<div class="eq pop" style="--i:4"><p class="chip gold">Malaysian warung</p></div>
+<p class="op pop" style="--i:5">=</p>
+<div class="eq pop" style="--i:5"><p class="chip mint big2">Warung Kalut</p></div>
+</div>
+</div>
+</section>
+
+<section id="loop" class="bgA" data-transition="fade">
+<svg class="decor" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1700" cy="140" r="190" fill="#B58CFF" opacity="0.22"/><circle cx="140" cy="960" r="150" fill="#5CA8FF" opacity="0.25"/><path d="M1810 970h60M1840 940v60" stroke="#FFD24A" stroke-width="12" stroke-linecap="round" opacity="0.8"/><path transform="translate(1824 534) scale(0.43333333333333335)" d="M60 8l15 32 35 4-26 24 7 35-31-18-31 18 7-35L10 44l35-4z" fill="#FFD24A" opacity="0.8"/><path d="M982 44h36M1000 26v36" stroke="#F3F0FF" stroke-width="12" stroke-linecap="round" opacity="0.5"/></svg>
+
+<p class="tag pop" style="--i:0">Rule 2</p>
+<h2 class="rise" style="--i:1">One loop, done well</h2>
+<div class="row" style="align-items:center;gap:48px">
+<div class="loopbox">
+<div class="lrow"><div class="lnode  pop" style="--i:2"><svg  aria-label="target icon" width="112" height="112" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="#F3F0FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="60" r="30" fill="#FF7AB8" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="60" r="12" fill="#FFD24A" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><p>Challenge</p></div><div class="fade arrow " style="--i:3"></div><div class="lnode  pop" style="--i:3"><svg  aria-label="controller icon" width="112" height="112" viewBox="0 0 120 120"><path d="M30 30h60c18 0 26 22 24 48-1 14-12 20-22 12L80 78H40L28 90c-10 8-21 2-22-12C4 52 12 30 30 30z" fill="#8A5CFF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 46v22M27 57h22" fill="none" stroke="#F3F0FF" stroke-width="8" stroke-linecap="round"/><circle cx="82" cy="50" r="6" fill="#FFD24A" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="96" cy="62" r="6" fill="#5CF2B0" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><p>Action</p></div></div>
+<div class="lback pop" style="--i:6"><svg  aria-label="loopbtn icon" width="84" height="84" viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="#5CA8FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 60a22 22 0 0 1 38-14M82 60a22 22 0 0 1-38 14" fill="none" stroke="#F3F0FF" stroke-width="8" stroke-linecap="round"/><path d="M80 30l2 20-20-2M40 90l-2-20 20 2" fill="none" stroke="#F3F0FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><p>again!</p></div>
+<div class="lrow"><div class="lnode g pop" style="--i:5"><svg  aria-label="star icon" width="112" height="112" viewBox="0 0 120 120"><path d="M60 8l15 32 35 4-26 24 7 35-31-18-31 18 7-35L10 44l35-4z" fill="#FFD24A" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><p>Reward</p></div><div class="fade arrow left" style="--i:5"></div><div class="lnode  pop" style="--i:4"><svg  aria-label="burst icon" width="112" height="112" viewBox="0 0 120 120"><path d="M60 6l12 26 28-8-10 28 26 12-26 12 10 28-28-8-12 26-12-26-28 8 10-28L6 64l26-12-10-28 28 8z" fill="#FFD24A" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="60" r="16" fill="#FF7AB8" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><p>Feedback</p></div></div>
+</div>
+<div class="col" style="gap:24px;align-items:flex-start">
+<img class="shot sm rise" style="--i:6" src="img/pawzzle-maze.png" alt="Pawzzle Maze gameplay: a dog in a green hedge maze with bones and a key">
+<p class="chip mint pop" style="--i:7">Pawzzle Maze: get the dog home</p>
+</div>
+</div>
+</section>
+
+<section id="small" class="bgB" data-transition="fade">
+<svg class="decor" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="200" cy="120" r="170" fill="#5CA8FF" opacity="0.22"/><circle cx="1760" cy="980" r="210" fill="#8A5CFF" opacity="0.3"/><path transform="translate(1590 120) scale(0.5)" d="M60 8l15 32 35 4-26 24 7 35-31-18-31 18 7-35L10 44l35-4z" fill="#FFD24A" opacity="0.85"/><path d="M34 560h44M56 538v44" stroke="#F3F0FF" stroke-width="12" stroke-linecap="round" opacity="0.5"/><path d="M1828 470h44M1850 448v44" stroke="#5CF2B0" stroke-width="12" stroke-linecap="round" opacity="0.7"/></svg>
+
+<p class="tag pop" style="--i:0">Rule 3</p>
+<h2 class="rise" style="--i:1">Small and finished<br>beats big and broken</h2>
+<div class="col stack" style="gap:24px">
+<div class="tier tg pop" style="--i:2"><svg  aria-label="check icon" width="104" height="104" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="#5CF2B0" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 62l16 16 32-34" fill="none" stroke="#160F2B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="tl">MUST</p><p class="tt">1 map · 1 loop · a win screen</p></div>
+<div class="tier tb pop" style="--i:3"><svg  aria-label="star icon" width="104" height="104" viewBox="0 0 120 120"><path d="M60 8l15 32 35 4-26 24 7 35-31-18-31 18 7-35L10 44l35-4z" fill="#FFD24A" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><p class="tl">NICE</p><p class="tt">Sound · score · story intro</p></div>
+<div class="tier tp pop" style="--i:4"><svg  aria-label="scissors icon" width="104" height="104" viewBox="0 0 120 120"><circle cx="30" cy="92" r="16" fill="#F3F0FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="30" cy="28" r="16" fill="#F3F0FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M42 36l62 52M42 84L104 32" fill="none" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><p class="tl">CUT FIRST</p><p class="tt">Extra modes · trading · shops</p></div>
+</div>
+</section>
+
+<section id="flip" class="bgP" data-transition="fade">
+<svg class="decor" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1800" cy="200" r="150" fill="#FFFFFF" opacity="0.12"/><circle cx="100" cy="900" r="190" fill="#160F2B" opacity="0.12"/><path transform="translate(1822 872) scale(0.4666666666666667)" d="M60 8l15 32 35 4-26 24 7 35-31-18-31 18 7-35L10 44l35-4z" fill="#FFD24A" opacity="0.9"/><path d="M978 44h44M1000 22v44" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.6"/></svg>
+
+<p class="tag pop" style="--i:0">Bonus rule</p>
+<h2 class="rise" style="--i:1">Flip the story</h2>
+<div class="row" style="align-items:center;gap:56px">
+<div class="col grow" style="gap:28px">
+<div class="panel pb pop" style="--i:2;flex-direction:row;align-items:center;gap:28px"><svg  aria-label="person icon" width="140" height="140" viewBox="0 0 120 120"><circle cx="60" cy="38" r="22" fill="#FFD24A" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 108a40 40 0 0 1 80 0z" fill="#B58CFF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><p class="big2">You’re not the hero.</p></div>
+<div class="panel pg pop" style="--i:3;flex-direction:row;align-items:center;gap:28px"><svg  aria-label="gear icon" width="140" height="140" viewBox="0 0 120 120"><g fill="#5CA8FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><circle cx="60" cy="60" r="34"/><rect x="50" y="8" width="20" height="22" rx="5"/><rect x="50" y="90" width="20" height="22" rx="5"/><rect x="8" y="50" width="22" height="20" rx="5"/><rect x="90" y="50" width="22" height="20" rx="5"/></g><circle cx="60" cy="60" r="34" fill="#5CA8FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="60" r="13" fill="#1A1550" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><p class="big2">You run the repair garage.</p></div>
+<p class="chip mint pop" style="--i:4">Hero’s Mess</p>
+</div>
+<img class="shot rise" style="--i:3" src="img/heros-mess.png" alt="Hero's Mess gameplay: a blocky city with a monster and a flying car">
+</div>
+</section>
+
+<section id="boss" class="bgB" data-transition="fade">
+<svg class="decor" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="200" cy="120" r="170" fill="#5CA8FF" opacity="0.22"/><circle cx="1760" cy="980" r="210" fill="#8A5CFF" opacity="0.3"/><path transform="translate(1590 120) scale(0.5)" d="M60 8l15 32 35 4-26 24 7 35-31-18-31 18 7-35L10 44l35-4z" fill="#FFD24A" opacity="0.85"/><path d="M34 560h44M56 538v44" stroke="#F3F0FF" stroke-width="12" stroke-linecap="round" opacity="0.5"/><path d="M1828 470h44M1850 448v44" stroke="#5CF2B0" stroke-width="12" stroke-linecap="round" opacity="0.7"/></svg>
+
+<p class="tag pop" style="--i:0">Boss fight quiz</p>
+<h2 class="rise" style="--i:1">Too big, or just right?</h2>
+<div class="qgrid">
+<div class="panel quizc pop" style="--i:2"><p class="qt">Open world · 20 bosses · online trading</p><p class="ans no fragment">TOO BIG</p></div>
+<div class="panel quizc pop" style="--i:3"><p class="qt">1 maze · 1 dog · get home</p><p class="ans yes fragment">JUST RIGHT</p></div>
+<div class="panel quizc pop" style="--i:4"><p class="qt">100-player battle royale + shop</p><p class="ans no fragment">TOO BIG</p></div>
+<div class="panel quizc pop" style="--i:5"><p class="qt">Pop balloons at a night carnival</p><p class="ans yes fragment">JUST RIGHT</p></div>
+</div>
+</section>
+
+<section id="canvas" class="bgA" data-transition="fade">
+<svg class="decor" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1700" cy="140" r="190" fill="#B58CFF" opacity="0.22"/><circle cx="140" cy="960" r="150" fill="#5CA8FF" opacity="0.25"/><path d="M1810 970h60M1840 940v60" stroke="#FFD24A" stroke-width="12" stroke-linecap="round" opacity="0.8"/><path transform="translate(1824 534) scale(0.43333333333333335)" d="M60 8l15 32 35 4-26 24 7 35-31-18-31 18 7-35L10 44l35-4z" fill="#FFD24A" opacity="0.8"/><path d="M982 44h36M1000 26v36" stroke="#F3F0FF" stroke-width="12" stroke-linecap="round" opacity="0.5"/></svg>
+
+<p class="tag pop" style="--i:0">Fill this in before you build</p>
+<h2 class="rise" style="--i:1">Six boxes. One game.</h2>
+<div class="cvg">
+<div class="panel  cvc pop" style="--i:2"><svg  aria-label="chat icon" width="120" height="120" viewBox="0 0 120 120"><path d="M14 18h92a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H56L32 104V86H14a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8z" fill="#F3F0FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="36" cy="52" r="6" fill="#8A5CFF"/><circle cx="60" cy="52" r="6" fill="#8A5CFF"/><circle cx="84" cy="52" r="6" fill="#8A5CFF"/></svg><div><p class="tag2">1 · Pitch</p><p class="ex">You fix cars, but the hero wrecks them</p></div></div>
+<div class="panel  cvc pop" style="--i:3"><svg  aria-label="person icon" width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="38" r="22" fill="#FFD24A" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 108a40 40 0 0 1 80 0z" fill="#B58CFF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><div><p class="tag2">2 · Player</p><p class="ex">A garage mechanic</p></div></div>
+<div class="panel pg cvc pop" style="--i:4"><svg  aria-label="loopbtn icon" width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="#5CA8FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 60a22 22 0 0 1 38-14M82 60a22 22 0 0 1-38 14" fill="none" stroke="#F3F0FF" stroke-width="8" stroke-linecap="round"/><path d="M80 30l2 20-20-2M40 90l-2-20 20 2" fill="none" stroke="#F3F0FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><p class="tag2">3 · Loop</p><p class="ex">Car arrives → fix → get paid</p></div></div>
+<div class="panel  cvc pop" style="--i:5"><svg  aria-label="clock icon" width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="62" r="46" fill="#F3F0FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 62V34M60 62l20 12" fill="none" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M42 10l-10 10M78 10l10 10" fill="none" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><div><p class="tag2">4 · Challenge</p><p class="ex">A timer. Rush hour speeds up</p></div></div>
+<div class="panel  cvc pop" style="--i:6"><svg  aria-label="trophy icon" width="120" height="120" viewBox="0 0 120 120"><path d="M34 16h52v30a26 26 0 0 1-52 0z" fill="#FFD24A" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 26H16q0 26 22 30M86 26h18q0 26-22 30" fill="none" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M52 70h16v18H52z" fill="#FFB224" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="36" y="88" width="48" height="18" rx="6" fill="#8A5CFF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 24q-2 14 4 22" fill="none" stroke="#FFF6C9" stroke-width="6" stroke-linecap="round"/></svg><div><p class="tag2">5 · Win / lose</p><p class="ex">Good, bad or secret ending</p></div></div>
+<div class="panel pp cvc pop" style="--i:7"><svg  aria-label="scissors icon" width="120" height="120" viewBox="0 0 120 120"><circle cx="30" cy="92" r="16" fill="#F3F0FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="30" cy="28" r="16" fill="#F3F0FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M42 36l62 52M42 84L104 32" fill="none" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><div><p class="tag2">6 · Cut list</p><p class="ex">Shops, upgrades, extra modes</p></div></div>
+</div>
+</section>
+
+<section id="lv3" class="bgA center" data-transition="fade">
+<svg class="decor" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1800" cy="200" r="150" fill="#FFFFFF" opacity="0.12"/><circle cx="100" cy="900" r="190" fill="#160F2B" opacity="0.12"/><path transform="translate(1822 872) scale(0.4666666666666667)" d="M60 8l15 32 35 4-26 24 7 35-31-18-31 18 7-35L10 44l35-4z" fill="#FFD24A" opacity="0.9"/><path d="M978 44h44M1000 22v44" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.6"/></svg>
+
+<div class="lvlrow">
+<div class="bignum slam" style="--i:1">3</div>
+<div class="col" style="gap:16px">
+<p class="tag pop" style="--i:0">Level 3</p>
+<p class="mega slam" style="--i:2;font-size:210px">YOUR<br>QUEST</p>
+<p class="big rise" style="--i:4">When things happen. What “done” looks like.</p>
+</div>
+<div style="flex:none"><svg class="pop" style="--i:3" aria-label="flag icon" width="330" height="330" viewBox="0 0 120 120"><path d="M30 14v96" fill="none" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 18h62l-14 24 14 24H30z" fill="#FFD24A" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="30" cy="14" r="8" fill="#B58CFF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+</div>
+</section>
+
+<section id="timeline" class="bgA" data-transition="fade">
+<svg class="decor" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1700" cy="140" r="190" fill="#B58CFF" opacity="0.22"/><circle cx="140" cy="960" r="150" fill="#5CA8FF" opacity="0.25"/><path d="M1810 970h60M1840 940v60" stroke="#FFD24A" stroke-width="12" stroke-linecap="round" opacity="0.8"/><path transform="translate(1824 534) scale(0.43333333333333335)" d="M60 8l15 32 35 4-26 24 7 35-31-18-31 18 7-35L10 44l35-4z" fill="#FFD24A" opacity="0.8"/><path d="M982 44h36M1000 26v36" stroke="#F3F0FF" stroke-width="12" stroke-linecap="round" opacity="0.5"/></svg>
+
+<p class="tag pop" style="--i:0">The weekend</p>
+<h2 class="rise" style="--i:1">Your quest timeline</h2>
+<div class="path">
+<div class="stop pop" style="--i:2"><p class="chip ">Sat · 9 AM</p><svg  aria-label="bulb icon" width="190" height="190" viewBox="0 0 120 120"><circle cx="60" cy="50" r="32" fill="#FFD24A" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M46 80h28v14a8 8 0 0 1-8 8H54a8 8 0 0 1-8-8z" fill="#B9B4FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 44q4-10 14-8" fill="none" stroke="#FFF6C9" stroke-width="7" stroke-linecap="round"/></svg><h3>Pick an idea</h3></div>
+<div class="fade arrow " style="--i:3"></div>
+<div class="stop pop" style="--i:3"><p class="chip blue">Sat · until 3 PM</p><svg  aria-label="gear icon" width="190" height="190" viewBox="0 0 120 120"><g fill="#5CA8FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><circle cx="60" cy="60" r="34"/><rect x="50" y="8" width="20" height="22" rx="5"/><rect x="50" y="90" width="20" height="22" rx="5"/><rect x="8" y="50" width="22" height="20" rx="5"/><rect x="90" y="50" width="22" height="20" rx="5"/></g><circle cx="60" cy="60" r="34" fill="#5CA8FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="60" r="13" fill="#1A1550" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>Build the loop</h3></div>
+<div class="fade arrow " style="--i:4"></div>
+<div class="stop pop" style="--i:4"><p class="chip blue">Sun · by 1 PM</p><svg  aria-label="monitor icon" width="190" height="190" viewBox="0 0 120 120"><rect x="10" y="16" width="100" height="66" rx="10" fill="#5CA8FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M44 104h32M60 82v22" fill="none" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M44 62l12-14 12 10 14-18" fill="none" stroke="#F3F0FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Polish + submit</h3></div>
+<div class="fade arrow " style="--i:5"></div>
+<div class="stop pop" style="--i:5"><p class="chip mint">Sun</p><svg  aria-label="mic icon" width="190" height="190" viewBox="0 0 120 120"><rect x="42" y="8" width="36" height="62" rx="18" fill="#B58CFF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 56a34 34 0 0 0 68 0M60 90v18M42 108h36" fill="none" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>Show &amp; Tell</h3></div>
+</div>
+<div class="row chips" style="justify-content:center"><p class="chip gold pop" style="--i:6">Jam code: xsolla-game-jam-12-dec</p></div>
+</section>
+
+<section id="done" class="bgB" data-transition="fade">
+<svg class="decor" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="200" cy="120" r="170" fill="#5CA8FF" opacity="0.22"/><circle cx="1760" cy="980" r="210" fill="#8A5CFF" opacity="0.3"/><path transform="translate(1590 120) scale(0.5)" d="M60 8l15 32 35 4-26 24 7 35-31-18-31 18 7-35L10 44l35-4z" fill="#FFD24A" opacity="0.85"/><path d="M34 560h44M56 538v44" stroke="#F3F0FF" stroke-width="12" stroke-linecap="round" opacity="0.5"/><path d="M1828 470h44M1850 448v44" stroke="#5CF2B0" stroke-width="12" stroke-linecap="round" opacity="0.7"/></svg>
+
+<p class="tag pop" style="--i:0">Quest complete when…</p>
+<h2 class="rise" style="--i:1">Your game is done when</h2>
+<div class="qgrid">
+<div class="panel donec pop" style="--i:2"><svg  aria-label="check icon" width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="#5CF2B0" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 62l16 16 32-34" fill="none" stroke="#160F2B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><svg  aria-label="person icon" width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="38" r="22" fill="#FFD24A" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 108a40 40 0 0 1 80 0z" fill="#B58CFF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><p class="st">Someone else can play it</p></div>
+<div class="panel donec pop" style="--i:3"><svg  aria-label="check icon" width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="#5CF2B0" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 62l16 16 32-34" fill="none" stroke="#160F2B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><svg  aria-label="loopbtn icon" width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="#5CA8FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 60a22 22 0 0 1 38-14M82 60a22 22 0 0 1-38 14" fill="none" stroke="#F3F0FF" stroke-width="8" stroke-linecap="round"/><path d="M80 30l2 20-20-2M40 90l-2-20 20 2" fill="none" stroke="#F3F0FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="st">The loop works every time</p></div>
+<div class="panel donec pop" style="--i:4"><svg  aria-label="check icon" width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="#5CF2B0" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 62l16 16 32-34" fill="none" stroke="#160F2B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><svg  aria-label="trophy icon" width="120" height="120" viewBox="0 0 120 120"><path d="M34 16h52v30a26 26 0 0 1-52 0z" fill="#FFD24A" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 26H16q0 26 22 30M86 26h18q0 26-22 30" fill="none" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M52 70h16v18H52z" fill="#FFB224" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="36" y="88" width="48" height="18" rx="6" fill="#8A5CFF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 24q-2 14 4 22" fill="none" stroke="#FFF6C9" stroke-width="6" stroke-linecap="round"/></svg><p class="st">There’s a win or lose screen</p></div>
+<div class="panel donec pop" style="--i:5"><svg  aria-label="check icon" width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="#5CF2B0" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 62l16 16 32-34" fill="none" stroke="#160F2B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><svg  aria-label="mic icon" width="120" height="120" viewBox="0 0 120 120"><rect x="42" y="8" width="36" height="62" rx="18" fill="#B58CFF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 56a34 34 0 0 0 68 0M60 90v18M42 108h36" fill="none" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><p class="st">You can show it in 2 minutes</p></div>
+</div>
+</section>
+
+<section id="pitch" class="bgP" data-transition="fade">
+<svg class="decor" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1800" cy="200" r="150" fill="#FFFFFF" opacity="0.12"/><circle cx="100" cy="900" r="190" fill="#160F2B" opacity="0.12"/><path transform="translate(1822 872) scale(0.4666666666666667)" d="M60 8l15 32 35 4-26 24 7 35-31-18-31 18 7-35L10 44l35-4z" fill="#FFD24A" opacity="0.9"/><path d="M978 44h44M1000 22v44" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.6"/></svg>
+
+<p class="tag pop" style="--i:0">Final boss · pitch challenge</p>
+<h2 class="rise" style="--i:1">Your game in one line</h2>
+<div class="blanks">
+<p class="w pop" style="--i:2">You</p><p class="blank pop" style="--i:2">fix cars</p>
+<p class="w pop" style="--i:3">to</p><p class="blank pop" style="--i:3">get paid</p>
+<p class="w pop" style="--i:4">but</p><p class="blank pop" style="--i:4">the hero wrecks them</p>
+</div>
+<div class="row chips" style="align-items:center;gap:28px"><svg class="pop" style="--i:5" aria-label="chat icon" width="110" height="110" viewBox="0 0 120 120"><path d="M14 18h92a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H56L32 104V86H14a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8z" fill="#F3F0FF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="36" cy="52" r="6" fill="#8A5CFF"/><circle cx="60" cy="52" r="6" fill="#8A5CFF"/><circle cx="84" cy="52" r="6" fill="#8A5CFF"/></svg><p class="chip gold pop" style="--i:5">Post yours in the Discord</p></div>
+</section>
+
+<section id="continue" class="bgA center" data-transition="fade">
+<svg class="decor" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1700" cy="140" r="190" fill="#B58CFF" opacity="0.22"/><circle cx="140" cy="960" r="150" fill="#5CA8FF" opacity="0.25"/><path d="M1810 970h60M1840 940v60" stroke="#FFD24A" stroke-width="12" stroke-linecap="round" opacity="0.8"/><path transform="translate(1824 534) scale(0.43333333333333335)" d="M60 8l15 32 35 4-26 24 7 35-31-18-31 18 7-35L10 44l35-4z" fill="#FFD24A" opacity="0.8"/><path d="M982 44h36M1000 26v36" stroke="#F3F0FF" stroke-width="12" stroke-linecap="round" opacity="0.5"/></svg>
+
+<div class="logos rise" style="--i:0"><img src="img/dblox-logo.png" width="150" height="139" alt="D'Blox logo"><p class="x">×</p><div class="xca"><img src="img/xca-logo.png" width="300" height="94" alt="Xsolla Curine Academy logo"></div></div>
+<p class="mega slam" style="--i:1;font-size:250px">PRESS<br><span class="gold">START</span></p>
+<div class="row chips" style="gap:24px"><p class="chip blue pop" style="--i:3">Small. Playable. Finished.</p><p class="chip gold pop" style="--i:4">Show &amp; Tell · Sunday</p></div>
+<div class="pin" style="left:1380px;top:300px"><svg class="pop" style="--i:2" aria-label="trophy icon" width="400" height="400" viewBox="0 0 120 120"><path d="M34 16h52v30a26 26 0 0 1-52 0z" fill="#FFD24A" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 26H16q0 26 22 30M86 26h18q0 26-22 30" fill="none" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M52 70h16v18H52z" fill="#FFB224" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="36" y="88" width="48" height="18" rx="6" fill="#8A5CFF" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 24q-2 14 4 22" fill="none" stroke="#FFF6C9" stroke-width="6" stroke-linecap="round"/></svg></div>
+<div class="pin" style="left:1260px;top:200px"><svg class="pop" style="--i:5" aria-label="star icon" width="96" height="96" viewBox="0 0 120 120"><path d="M60 8l15 32 35 4-26 24 7 35-31-18-31 18 7-35L10 44l35-4z" fill="#FFD24A" stroke="#160F2B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+</section>
+
+</div></div>
+<div id="ui"><button id="prev" type="button" aria-label="Previous slide">&#8592;</button><span id="n" aria-live="polite"></span><button id="next" type="button" aria-label="Next slide">&#8594;</button></div>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('#deck>section')),deck=document.getElementById('deck'),cur=0,frag=0;
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform='scale('+k+')';}
+function frags(){return [].slice.call(S[cur].querySelectorAll('.fragment'));}
+function show(i,atEnd){cur=Math.max(0,Math.min(S.length-1,i));S.forEach(function(s,j){s.hidden=j!==cur});
+var f=frags();frag=atEnd?f.length:0;f.forEach(function(x,j){x.classList.toggle('visible',j<frag)});paint();}
+function paint(){document.getElementById('n').textContent='Slide '+(cur+1)+' of '+S.length;
+document.getElementById('prev').disabled=cur===0&&frag===0;document.getElementById('next').disabled=cur===S.length-1&&frag>=frags().length;
+try{parent.postMessage({gjSlide:cur+1,of:S.length},'*')}catch(e){}}
+function next(){var f=frags();if(frag<f.length){f[frag].classList.add('visible');frag++;paint();}else if(cur<S.length-1)show(cur+1);}
+function prev(){if(frag>0){frag--;frags()[frag].classList.remove('visible');paint();}else if(cur>0)show(cur-1,true);}
+document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
+document.getElementById('fit').onclick=function(e){if(e.target.closest('#ui'))return;(e.clientX<innerWidth*0.3?prev:next)();};
+addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){(dx<0?next:prev)()}},{passive:true});
+addEventListener('resize',fit);fit();show(0);
+})();
+</script>
+</body></html>
