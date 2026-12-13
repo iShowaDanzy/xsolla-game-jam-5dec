@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>XCA game jam feedback</title>
+<meta name="claude:search" content="A playful feedback form for players who took part in a weekend online game jam. A friendly guide character asks a few quick questions, players drag big colourful sliders from 0 to 100 percent, tap answer chips and write short comments, then send everything in one tap. Bright cartoon style with chunky outlines and a progress bar, like a game menu or quiz.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#160F2B;--sunk:#1F1B3D;--raise:#3B3566;--raiseHi:#4A437A;--hi:#fff;--mid:#E0DAFF;--low:#B9B2E6;--gold:#FFD24A;
+--blue1:#6FA8FF;--blue2:#4F7BEA;--blueL:#2A4C9E;--pur1:#B58BFF;--pur2:#8A52F0;--purL:#52279E;
+--goF1:#7BF5A6;--goF2:#25C773;--goL:#12804A;--bd:3px solid var(--ink);
+--disp:"Fredoka One","Arial Rounded MT Bold","Trebuchet MS",Nunito,sans-serif}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--mid);font:700 17px/1.6 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip;
+background:linear-gradient(165deg,#1d2a6e 0%,#2d2a80 38%,#4a2a8e 100%) fixed;position:relative}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 28px,transparent 28px 56px)}
+h1,h2,h3{font-family:var(--disp);font-weight:400;margin:0;line-height:1.1;color:var(--hi)}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--ink);margin:2px 0 10px;outline:none}
+b{color:var(--hi);font-weight:800}
+:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+header{position:sticky;top:0;z-index:20;padding:max(10px,env(safe-area-inset-top)) 12px 0}
+.bar{max-width:860px;margin:0 auto;padding:10px 14px 12px;background:linear-gradient(90deg,var(--blue1),var(--pur1));border:var(--bd);border-radius:16px;box-shadow:0 6px 0 var(--purL),0 6px 0 3px var(--ink)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo-d{height:46px;padding:5px 10px;background:var(--ink);border-radius:10px;display:block}
+.logo-x{height:46px;padding:3px 10px;background:#fff;border:2.5px solid var(--ink);border-radius:10px;display:block}
+.ttl{font:400 1.25rem var(--disp);color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;margin-left:auto}
+.dots{display:flex;gap:7px;margin-top:10px}
+.dot{flex:1;height:14px;border-radius:99px;background:var(--sunk);border:2.5px solid var(--ink);box-shadow:inset 0 3px 0 rgba(0,0,0,.35)}
+.dot.done{background:linear-gradient(var(--goF1),var(--goF2));box-shadow:none}
+.dot.now{background:linear-gradient(#FFE27A,#FFB224);box-shadow:none}
+.count{font-size:.85rem;color:#fff;font-weight:800;margin-top:6px;text-shadow:0 2px 0 rgba(22,15,43,.6)}
+main{max-width:860px;margin:22px auto 60px;padding:0 14px}
+/* guide */
+.guide{display:flex;gap:14px;align-items:flex-end;margin:0 0 18px}
+.ava{flex:none;width:92px;height:92px;filter:drop-shadow(0 5px 0 var(--ink))}
+.bub{position:relative;flex:1;background:#fff;color:var(--ink);border:var(--bd);border-radius:20px 20px 20px 6px;padding:12px 16px;box-shadow:0 6px 0 var(--ink);font-weight:800;line-height:1.45}
+.bub::before{content:"";position:absolute;left:-14px;bottom:10px;width:16px;height:18px;background:#fff;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:skewY(-30deg)}
+.who{display:block;font:400 .95rem var(--disp);color:var(--pur2);margin-bottom:2px}
+.say{min-height:1.45em}
+/* steps */
+.step{padding:22px;background:rgba(45,40,82,.94);border:4px solid var(--ink);border-radius:26px;box-shadow:0 10px 0 var(--ink)}
+.step[hidden]{display:none}
+.step.pop{animation:pop .24s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:none}}
+.kick{margin:0;display:inline-block;padding:3px 14px 4px;background:linear-gradient(90deg,var(--blue1),var(--pur1));border:2.5px solid var(--ink);border-radius:99px;color:var(--ink);font:400 .98rem var(--disp)}
+.lead{margin:0 0 6px;color:var(--mid)}
+.q{margin:18px 0 0;background:linear-gradient(var(--raiseHi),var(--raise));border:var(--bd);border-radius:18px;padding:14px 16px 16px;box-shadow:0 5px 0 var(--ink)}
+.q>label,.q>.ql{display:block;font:400 1.15rem/1.25 var(--disp);color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;margin-bottom:10px}
+.q .opt{font:700 .85rem Nunito,sans-serif;color:var(--low);-webkit-text-stroke:0;margin-left:6px}
+input[type=text],textarea{width:100%;font:700 16px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:#fff;border:var(--bd);border-radius:12px;padding:11px 14px;box-shadow:inset 0 3px 0 rgba(22,15,43,.12)}
+textarea{min-height:110px;resize:vertical}
+.hint{font-size:.88rem;color:var(--low);margin:6px 2px 0}
+/* chips */
+.pick{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font:400 1.02rem var(--disp);cursor:pointer;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;min-height:48px;padding:9px 16px;border:var(--bd);border-radius:14px;background:linear-gradient(#8FB4FF,#5B7FE0);box-shadow:0 5px 0 var(--blueL),0 5px 0 3px var(--ink)}
+.chip[aria-pressed=true]{background:linear-gradient(#FFE27A,#FFB224);box-shadow:0 5px 0 #B06B00,0 5px 0 3px var(--ink)}
+.chip[aria-pressed=true]::before{content:"✓ "}
+.chip:active{transform:translateY(4px);box-shadow:0 1px 0 var(--blueL),0 1px 0 3px var(--ink)}
+/* slider */
+.sl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center}
+.face{width:72px;height:72px;filter:drop-shadow(0 4px 0 var(--ink));transition:transform .15s}
+.sl.untouched .face{opacity:.55}
+.sl .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.pct{font:400 1.9rem/1 var(--disp);color:var(--gold);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.word{font:400 1.02rem var(--disp);color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-align:right}
+.sl.untouched .pct{color:var(--low);font-size:1.15rem}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:0;--v:50%}
+input[type=range]::-webkit-slider-runnable-track{height:22px;border:var(--bd);border-radius:99px;background:linear-gradient(90deg,#FF8AD0,#FFD24A 50%,#7BF5A6) 0/100% 100% no-repeat,var(--sunk);background-size:var(--v) 100%,100% 100%;box-shadow:inset 0 3px 0 rgba(0,0,0,.25)}
+input[type=range]::-moz-range-track{height:16px;border:var(--bd);border-radius:99px;background:var(--sunk)}
+input[type=range]::-moz-range-progress{height:16px;border:var(--bd);border-radius:99px;background:linear-gradient(90deg,#FF8AD0,#FFD24A,#7BF5A6)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#FFE27A 19%,#FFB224);border:var(--bd);box-shadow:0 4px 0 var(--ink)}
+input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#FFE27A 19%,#FFB224);border:var(--bd);box-shadow:0 4px 0 var(--ink)}
+.sl.untouched input[type=range]::-webkit-slider-runnable-track{background-size:0 100%,100% 100%}
+.sl.untouched input[type=range]::-webkit-slider-thumb{background:radial-gradient(circle at 35% 30%,#fff 0 18%,#D9D3FF 19%,#9C94DB)}
+.ends{display:flex;justify-content:space-between;gap:10px;font-size:.84rem;color:var(--low);margin-top:2px}
+@media(prefers-reduced-motion:no-preference){.sl.untouched .face{animation:nud 1.6s ease-in-out infinite}@keyframes nud{50%{transform:translateX(6px)}}}
+/* buttons */
+.btn,.back{font:400 1.2rem var(--disp);cursor:pointer;display:inline-block;-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;color:#fff;min-height:52px;padding:11px 24px;border:var(--bd);border-radius:14px;text-decoration:none}
+.btn{background:linear-gradient(var(--goF1),var(--goF2));box-shadow:0 6px 0 var(--goL),0 6px 0 3px var(--ink)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--goL),0 1px 0 3px var(--ink)}
+.btn[disabled]{filter:grayscale(.6) brightness(.85);cursor:wait}
+.back{background:linear-gradient(#9C94DB,#6E66B3);box-shadow:0 5px 0 #40397A,0 5px 0 3px var(--ink);font-size:1rem;min-height:48px;padding:8px 18px}
+.back:active{transform:translateY(4px);box-shadow:none}
+.nav{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-top:26px;flex-wrap:wrap}
+.nav .btn{margin-left:auto}
+.msg{margin:16px 0 0;padding:12px 16px;border:var(--bd);border-radius:12px;background:var(--sunk);border-left:9px solid #FF8AD0}
+.msg[hidden]{display:none}
+.msg.note{border-left-color:var(--gold)}
+/* thanks */
+.thanks{text-align:center}
+.thanks svg{width:min(260px,70%);height:auto;margin:6px auto 4px;display:block}
+.thanks .lead{max-width:520px;margin:0 auto 18px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+footer{text-align:center;color:var(--low);font-size:.88rem;padding:0 14px 40px}
+@media(max-width:640px){.ttl{display:none}.logo-d,.logo-x{height:38px}.ava{width:64px;height:64px}.bub{font-size:.95rem}.step{padding:16px}.sl{grid-template-columns:54px minmax(0,1fr);gap:10px}.face{width:54px;height:54px}}
+@media(prefers-reduced-motion:reduce){.step.pop{animation:none}}
+</style></head>
+<body>
+<header><div class="bar"><div class="row"><img class="logo-d" alt="D’Blox" src="slides/img/dblox-logo.png"><img class="logo-x" alt="Xsolla Curine Academy" src="slides/img/xca-logo.png"><span class="ttl">Game jam feedback</span></div>
+<div class="dots" id="dots" aria-hidden="true"></div><div class="count" id="count" aria-live="polite"></div></div></header>
+<main>
+<div class="guide" aria-live="polite"><svg class="ava" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 6l6 12" stroke="#160F2B" stroke-width="5" stroke-linecap="round"/><path transform="translate(66 14) scale(.55)" d="M0-14 L4-4 14 0 4 4 0 14 -4 4 -14 0 -4-4Z" fill="#FFD24A" stroke="#160F2B" stroke-width="5" stroke-linejoin="round"/><rect x="14" y="24" width="92" height="84" rx="34" fill="#8E6CFF" stroke="#160F2B" stroke-width="5"/><path d="M30 44q14-10 32-10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/><ellipse cx="44" cy="66" rx="9" ry="11" fill="#fff" stroke="#160F2B" stroke-width="4"/><ellipse cx="76" cy="66" rx="9" ry="11" fill="#fff" stroke="#160F2B" stroke-width="4"/><circle cx="46" cy="68" r="4.5" fill="#160F2B"/><circle cx="78" cy="68" r="4.5" fill="#160F2B"/><circle cx="30" cy="82" r="6" fill="#FF8AD0" opacity=".8"/><circle cx="90" cy="82" r="6" fill="#FF8AD0" opacity=".8"/><path d="M50 86q10 9 20 0" fill="none" stroke="#160F2B" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="bub"><span class="who" id="gname">Bloxie</span><span class="say" id="say"></span></div></div>
+
+<form id="fb" novalidate>
+<section class="step" data-key="hello" data-say="Hi again, I’m Bloxie! Thanks for jamming with us. This takes about 3 minutes. There are no wrong answers, so be honest. It helps us make the next jam better.">
+<p class="kick">1 of 4 · About you</p><h2 tabindex="-1">Quick hello</h2>
+<div class="q"><label for="name">Your name <span class="opt">optional</span></label><input type="text" id="name" name="name" maxlength="80" autocomplete="name"></div>
+<div class="q"><label for="team">Your team or game name <span class="opt">optional</span></label><input type="text" id="team" name="team" maxlength="120"></div>
+<div class="q"><span class="ql">Which parts did you join? <span class="opt">pick all that fit</span></span>
+<div class="pick" data-multi="parts"><button type="button" class="chip">Saturday build day</button><button type="button" class="chip">Sunday show &amp; tell</button><button type="button" class="chip">Discord help</button></div></div>
+<div class="q"><span class="ql">Did you submit a game?</span>
+<div class="pick" data-single="submitted"><button type="button" class="chip">Yes, submitted</button><button type="button" class="chip">Almost finished</button><button type="button" class="chip">Not this time</button></div></div>
+<div class="q"><span class="ql">How much game making had you done before this jam?</span>
+<div class="pick" data-single="experience"><button type="button" class="chip">This was my first time</button><button type="button" class="chip">A little</button><button type="button" class="chip">Quite a lot</button></div></div>
+<div class="nav"><button type="button" class="btn next">Next ▸</button></div>
+</section>
+
+<section class="step" data-key="guide" hidden data-say="Now about me, the A to Z guide! Drag each slider to show how you felt. 100% means perfect, 0% means not at all.">
+<p class="kick">2 of 4 · The A to Z guide</p><h2 tabindex="-1">How easy was the guide?</h2>
+<div class="q" data-slider="guide_easy" data-low="Very hard" data-high="Super easy"><span class="ql">How easy was the A to Z guide to follow?</span></div>
+<div class="q" data-slider="setup_clear" data-low="Very confusing" data-high="Crystal clear"><span class="ql">How clear were the setup steps (Discord, AI key, install, connecting to Xsolla)?</span></div>
+<div class="q" data-slider="briefing_helpful" data-low="Not helpful" data-high="Very helpful"><span class="ql">How helpful were the briefing slides and video?</span></div>
+<div class="q"><span class="ql">Which steps were the hardest? <span class="opt">pick all that fit</span></span>
+<div class="pick" data-multi="hard_steps" data-none="None, all easy"><button type="button" class="chip">Joining Discord</button><button type="button" class="chip">Getting the AI key</button><button type="button" class="chip">Installing Claude Code</button><button type="button" class="chip">Connecting to Xsolla</button><button type="button" class="chip">Picking a tool</button><button type="button" class="chip">Building the game</button><button type="button" class="chip">Publishing</button><button type="button" class="chip">Show &amp; tell</button><button type="button" class="chip">None, all easy</button></div></div>
+<div class="q"><label for="stuck">Where did you get stuck, and what would have helped? <span class="opt">optional</span></label><textarea id="stuck" name="stuck" maxlength="1500"></textarea></div>
+<div class="nav"><button type="button" class="back">◂ Back</button><button type="button" class="btn next">Next ▸</button></div>
+</section>
+
+<section class="step" data-key="jam" hidden data-say="Great! Now tell me about the jam itself. Same thing: slide to show how you felt.">
+<p class="kick">3 of 4 · The jam</p><h2 tabindex="-1">How was the jam?</h2>
+<div class="q" data-slider="enjoyed" data-low="Didn’t enjoy it" data-high="Loved it"><span class="ql">How much did you enjoy the game jam overall?</span></div>
+<div class="q" data-slider="ai_confidence" data-low="Not confident" data-high="Very confident"><span class="ql">How confident do you feel making a game with AI now?</span></div>
+<div class="q" data-slider="help_useful" data-low="Not useful" data-high="Very useful"><span class="ql">How useful was the help from the D’Blox team on Discord?</span></div>
+<div class="q"><span class="ql">Was the time to build enough?</span>
+<div class="pick" data-single="time"><button type="button" class="chip">Too short</button><button type="button" class="chip">Just right</button><button type="button" class="chip">Too long</button></div></div>
+<div class="q" data-slider="join_again" data-low="No way" data-high="Count me in"><span class="ql">How likely are you to join another D’Blox game jam?</span></div>
+<div class="q" data-slider="recommend" data-low="Not likely" data-high="Very likely"><span class="ql">How likely are you to tell a friend to join?</span></div>
+<div class="nav"><button type="button" class="back">◂ Back</button><button type="button" class="btn next">Next ▸</button></div>
+</section>
+
+<section class="step" data-key="words" hidden data-say="Last part! Write it in your own words, in English or Malay. Tell us what to fix, we really read every answer.">
+<p class="kick">4 of 4 · Your words</p><h2 tabindex="-1">Tell us more</h2>
+<div class="q"><label for="liked">What did you like most?</label><textarea id="liked" name="liked" maxlength="1500"></textarea></div>
+<div class="q"><label for="improve">What should we improve for the next jam?</label><textarea id="improve" name="improve" maxlength="1500"></textarea><p class="hint">For example: the guide, the timing, the tools, the briefing or the prizes.</p></div>
+<div class="q"><label for="other">Anything else for the D’Blox team? <span class="opt">optional</span></label><textarea id="other" name="other" maxlength="1500"></textarea></div>
+<p class="msg" id="err" role="alert" hidden></p>
+<div class="nav"><button type="button" class="back">◂ Back</button><button type="submit" class="btn" id="send">Send my feedback ▸</button></div>
+</section>
+
+<section class="step thanks" data-key="thanks" hidden data-say="Woohoo, got it! Thank you so much. See you at the next jam!">
+<svg viewBox="0 0 300 240" aria-hidden="true"><ellipse cx="150" cy="214" rx="105" ry="12" fill="#160F2B" opacity=".25"/><path d="M104 40 H196 V96 Q196 134 150 138 Q104 134 104 96Z" fill="#FFD24A" stroke="#160F2B" stroke-width="5" stroke-linejoin="round"/><path d="M104 54 H70 Q66 98 108 108" fill="none" stroke="#160F2B" stroke-width="5" stroke-linecap="round"/><path d="M196 54 H230 Q234 98 192 108" fill="none" stroke="#160F2B" stroke-width="5" stroke-linecap="round"/><path d="M138 138 V170 H162 V138" fill="#FFB224" stroke="#160F2B" stroke-width="5" stroke-linejoin="round"/><rect x="108" y="168" width="84" height="30" rx="8" fill="#8E6CFF" stroke="#160F2B" stroke-width="5"/><path transform="translate(150 84)" d="M0-24 L7-7 24 0 7 7 0 24 -7 7 -24 0 -7-7Z" fill="#fff" stroke="#160F2B" stroke-width="4" stroke-linejoin="round"/><path transform="translate(52 48) scale(.9)" d="M0-14 L4-4 14 0 4 4 0 14 -4 4 -14 0 -4-4Z" fill="#FF8AD0" stroke="#160F2B" stroke-width="3.5" stroke-linejoin="round"/><path transform="translate(252 150) scale(.8)" d="M0-14 L4-4 14 0 4 4 0 14 -4 4 -14 0 -4-4Z" fill="#6FD0FF" stroke="#160F2B" stroke-width="3.5" stroke-linejoin="round"/></svg>
+<h2 tabindex="-1">Thank you!</h2>
+<p class="lead">Your feedback is saved. The D’Blox team reads every answer to make the next jam even better.</p>
+<p class="msg note" id="testnote" hidden>Preview mode: this page isn’t linked to the spreadsheet yet, so nothing was saved.</p>
+<div class="nav" style="justify-content:center"><button type="button" class="back" id="again">Send another answer</button></div>
+</section>
+</form>
+</main>
+<footer>D’Blox Malaysia × Xsolla Curine Academy game jam · 12 to 13 Dec 2026</footer>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script>
+/* ============ EASY SETTINGS (edit these) ============ */
+var SHEET_URL = 'https://script.google.com/macros/s/AKfycbyaVMcSIaHavNIpGTcXwOs3OodQ46LwOvBXErJQczCSYAjG418bW5INqoNPk0vSFWWY-Q/exec';   // paste the Apps Script web app link here (ends in /exec)
+var FORM_NAME = 'XCA game jam 12-13 Dec 2026';
+/* ==================================================== */
+{
+const form=document.getElementById('fb'),steps=[...document.querySelectorAll('.step')],dots=document.getElementById('dots'),count=document.getElementById('count'),say=document.getElementById('say');
+const Q=steps.length-1;let cur=0,timer=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const state={single:{},multi:{},slider:{}};
+const DRAFT='xca-fb-draft-1213';
+
+dots.innerHTML=Array.from({length:Q},()=>'<span class="dot"></span>').join('');
+
+function speak(t){clearInterval(timer);if(reduce){say.textContent=t;return}let i=0;say.textContent='';timer=setInterval(()=>{i+=2;say.textContent=t.slice(0,i);if(i>=t.length)clearInterval(timer)},20)}
+function go(i,noFocus){cur=Math.max(0,Math.min(steps.length-1,i));steps.forEach((s,j)=>{s.hidden=j!==cur;s.classList.remove('pop')});const s=steps[cur];void s.offsetWidth;s.classList.add('pop');
+[...dots.children].forEach((d,j)=>d.className='dot'+(j===cur?' now':j<cur?' done':''));
+count.textContent=cur<Q?'Step '+(cur+1)+' of '+Q:'All done!';speak(s.dataset.say||'');
+if(!noFocus){scrollTo({top:0});s.querySelector('h2').focus({preventScroll:true})}}
+
+/* chips */
+document.querySelectorAll('[data-single]').forEach(g=>{const k=g.dataset.single;g.querySelectorAll('.chip').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));state.single[k]=on?b.textContent:'';save()}})});
+document.querySelectorAll('[data-multi]').forEach(g=>{const k=g.dataset.multi,none=g.dataset.none;g.querySelectorAll('.chip').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
+if(on&&none){g.querySelectorAll('.chip').forEach(x=>{if(x!==b&&(b.textContent===none||x.textContent===none))x.setAttribute('aria-pressed','false')})}
+state.multi[k]=[...g.querySelectorAll('.chip[aria-pressed=true]')].map(x=>x.textContent);save()}})});
+
+/* sliders */
+const words=[[0,'Not at all'],[20,'A little'],[40,'Okay'],[60,'Pretty good'],[80,'Really good'],[95,'Perfect!']];
+function face(v){const s=(v-50)/50,col=v<35?'#FF8AD0':v<70?'#FFD24A':'#7BF5A6';
+return '<circle cx="50" cy="50" r="42" fill="'+col+'" stroke="#160F2B" stroke-width="6"/><ellipse cx="36" cy="42" rx="6" ry="8" fill="#160F2B"/><ellipse cx="64" cy="42" rx="6" ry="8" fill="#160F2B"/><path d="M30 '+(66-s*4)+' Q50 '+(66+s*20)+' 70 '+(66-s*4)+'" fill="none" stroke="#160F2B" stroke-width="6" stroke-linecap="round"/>'}
+document.querySelectorAll('[data-slider]').forEach(q=>{const k=q.dataset.slider,lab=q.querySelector('.ql'),id='s-'+k;lab.id=id+'-l';
+const w=document.createElement('div');w.className='sl untouched';
+w.innerHTML='<svg class="face" viewBox="0 0 100 100" aria-hidden="true">'+face(50)+'</svg><div><div class="top"><span class="pct">Slide me</span><span class="word"></span></div><input type="range" min="0" max="100" step="5" value="50" id="'+id+'" aria-labelledby="'+id+'-l"><div class="ends"><span></span><span></span></div></div>';
+q.appendChild(w);const r=w.querySelector('input'),pct=w.querySelector('.pct'),wd=w.querySelector('.word'),fc=w.querySelector('.face'),ends=w.querySelectorAll('.ends span');
+ends[0].textContent='0% · '+q.dataset.low;ends[1].textContent=q.dataset.high+' · 100%';r.setAttribute('aria-valuetext','Not answered yet');
+const set=(v,silent)=>{w.classList.remove('untouched');r.value=v;r.style.setProperty('--v',v+'%');pct.textContent=v+'%';const t=words.filter(x=>v>=x[0]).pop()[1];wd.textContent=t;fc.innerHTML=face(+v);r.setAttribute('aria-valuetext',v+' percent, '+t);state.slider[k]=+v;if(!silent)save()};
+r.addEventListener('input',()=>set(r.value));r.addEventListener('pointerdown',()=>{if(w.classList.contains('untouched'))set(r.value)});
+q.setVal=v=>set(v,true)});
+
+/* draft keeps answers if the page reloads */
+function save(){try{const t={};form.querySelectorAll('input[type=text],textarea').forEach(e=>t[e.id]=e.value);localStorage.setItem(DRAFT,JSON.stringify({state,t,cur}))}catch(e){}}
+form.addEventListener('input',e=>{if(e.target.type!=='range')save()});
+function load(){try{const d=JSON.parse(localStorage.getItem(DRAFT)||'null');if(!d)return 0;
+Object.entries(d.t||{}).forEach(([k,v])=>{const e=document.getElementById(k);if(e)e.value=v});
+Object.entries(d.state.single||{}).forEach(([k,v])=>{state.single[k]=v;document.querySelectorAll('[data-single="'+k+'"] .chip').forEach(b=>b.setAttribute('aria-pressed',b.textContent===v))});
+Object.entries(d.state.multi||{}).forEach(([k,v])=>{state.multi[k]=v;document.querySelectorAll('[data-multi="'+k+'"] .chip').forEach(b=>b.setAttribute('aria-pressed',v.includes(b.textContent)))});
+Object.entries(d.state.slider||{}).forEach(([k,v])=>{state.slider[k]=v;const q=document.querySelector('[data-slider="'+k+'"]');if(q)q.setVal(v)});
+return Math.min(d.cur||0,Q-1)}catch(e){return 0}}
+
+/* answers as one row */
+function collect(){const val=id=>document.getElementById(id).value.trim(),sl=k=>k in state.slider?state.slider[k]:'',ml=k=>(state.multi[k]||[]).join(', ');
+return{id:(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2)),form:FORM_NAME,
+name:val('name'),team:val('team'),parts:ml('parts'),submitted:state.single.submitted||'',experience:state.single.experience||'',
+guide_easy:sl('guide_easy'),setup_clear:sl('setup_clear'),briefing_helpful:sl('briefing_helpful'),hard_steps:ml('hard_steps'),stuck:val('stuck'),
+enjoyed:sl('enjoyed'),ai_confidence:sl('ai_confidence'),help_useful:sl('help_useful'),time_enough:state.single.time||'',join_again:sl('join_again'),recommend:sl('recommend'),
+liked:val('liked'),improve:val('improve'),other:val('other'),device:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'Phone or tablet':'Computer'}}
+
+async function post(data){const body=JSON.stringify(data);
+try{const r=await fetch(SHEET_URL,{method:'POST',body,redirect:'follow'});const j=await r.json();if(!j.ok)throw new Error(j.error||'Not saved');return true}
+catch(e){if(e instanceof TypeError){await fetch(SHEET_URL,{method:'POST',body,mode:'no-cors'});return true}throw e}}
+const err=document.getElementById('err'),send=document.getElementById('send');
+form.addEventListener('submit',async e=>{e.preventDefault();err.hidden=true;
+const any=Object.keys(state.slider).length||Object.values(state.single).some(Boolean)||['liked','improve','other','stuck'].some(id=>document.getElementById(id).value.trim());
+if(!any){err.textContent='Please answer at least one question before sending.';err.hidden=false;return}
+const data=collect();send.disabled=true;send.textContent='Sending…';
+if(!SHEET_URL){document.getElementById('testnote').hidden=false;finish();return}
+try{await post(data);finish()}
+catch(x){err.textContent='Hmm, we couldn’t send that. Check your internet and tap Send again. Your answers are kept on this device.';err.hidden=false;send.disabled=false;send.textContent='Send my feedback ▸'}
+});
+function finish(){try{localStorage.removeItem(DRAFT)}catch(e){}go(steps.length-1);count.textContent='All done!';[...dots.children].forEach(d=>d.className='dot done');boom()}
+
+document.getElementById('again').onclick=()=>{form.reset();state.single={};state.multi={};state.slider={};form.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed','false'));
+form.querySelectorAll('.sl').forEach(w=>{w.classList.add('untouched');w.querySelector('.pct').textContent='Slide me';w.querySelector('.word').textContent='';const r=w.querySelector('input');r.value=50;r.setAttribute('aria-valuetext','Not answered yet');w.querySelector('.face').innerHTML=face(50)});
+send.disabled=false;send.textContent='Send my feedback ▸';document.getElementById('testnote').hidden=true;go(0)};
+
+steps.forEach((s,i)=>{const n=s.querySelector('.next'),b=s.querySelector('.back:not(#again)');if(n)n.onclick=()=>{save();go(i+1)};if(b)b.onclick=()=>go(i-1)});
+form.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.type==='text'){e.preventDefault();const n=steps[cur].querySelector('.next');if(n)n.click()}});
+
+/* confetti */
+function boom(){if(reduce)return;const c=document.getElementById('confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#FFD24A','#7BF5A6','#FF8AD0','#6FA8FF','#B58BFF'];
+const p=Array.from({length:140},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:Math.random()*6.28,s:6+Math.random()*8,c:cols[Math.floor(Math.random()*5)]}));let t=0;
+(function f(){x.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.r+=.1;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.c;x.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);x.restore()});if(++t<220)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+
+go(load(),true);
+}
+</script>
+</body></html>
